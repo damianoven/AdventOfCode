@@ -1,2 +1,5 @@
 input.txt
 data.txt
+2026/inputs/
+__pycache__
+*.lnk
