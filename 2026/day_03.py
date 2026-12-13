@@ -16,15 +16,15 @@ for row in range(forest.shape[0]):
             ]) == 4)
 print(pt1)
 
-# pt 2, include loop for 2D step
+# test rings of squares
 pt2 = 0
 for row in range(forest.shape[0]):
     for col in range(forest.shape[1]):
-        edgeDist = np.array([forest.shape[0] - row - 1, forest.shape[1] - col - 1], dtype=np.int64)
-        for rowJump in range(1, np.min(edgeDist) + 1):
-            for colJump in range(0, min((edgeDist[0] - rowJump)+1, col+1)):
-                pt2 += (np.sum(forest[
-                    [row, row+rowJump, row+colJump, row+colJump+rowJump],
-                    [col, col-colJump, col+rowJump, col+rowJump-colJump],
-                ]) == 4)
+        for len in range(1, min(forest.shape[0] - row, forest.shape[1] - col)):
+            pt2 += np.sum(4 == np.sum(np.stack([
+                forest[row, col:col+len],
+                forest[row:row+len, col+len],
+                forest[row+len, col+len:col:-1],
+                forest[row+len:row:-1, col],
+            ]), axis=0))
 print(pt2)
